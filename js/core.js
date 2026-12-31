@@ -223,9 +223,9 @@ PTI.pager = function(el,total,page,cb,noun){
   var N = PTI.PAGE, pages = Math.max(1,Math.ceil(total/N));
   var from = total ? (page-1)*N+1 : 0, to = Math.min(total,page*N);
   var h = '<p class="info">'+(total ? 'Menampilkan '+from+'–'+to+' dari '+total+' '+(noun||'data') : 'Menampilkan 0 dari 0 '+(noun||'data'))+'</p>';
-  h += '<button class="btn nav '+(page>1?'btn-out':'')+'" '+(page>1?'':'disabled')+' data-pg="'+(page-1)+'">Sebelumnya</button>';
+  h += '<div class="pgs"><button class="btn nav '+(page>1?'btn-out':'')+'" '+(page>1?'':'disabled')+' data-pg="'+(page-1)+'">Sebelumnya</button>';
   for (var i=1;i<=pages;i++) h += '<button class="btn pg '+(i===page?'btn-primary':'btn-out')+'" data-pg="'+i+'" aria-label="Halaman '+i+'"'+(i===page?' aria-current="page"':'')+'>'+i+'</button>';
-  h += '<button class="btn nav '+(page<pages?'btn-out':'')+'" '+(page<pages?'':'disabled')+' data-pg="'+(page+1)+'">Berikutnya</button>';
+  h += '<button class="btn nav '+(page<pages?'btn-out':'')+'" '+(page<pages?'':'disabled')+' data-pg="'+(page+1)+'">Berikutnya</button></div>';
   el.innerHTML = h;
   el.onclick = function(e){ var b=e.target.closest('[data-pg]'); if(!b||b.disabled) return; cb(+b.dataset.pg); };
 };
